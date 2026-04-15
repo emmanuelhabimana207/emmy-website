@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGRI CONNECT</title>
+
+    <style>
+        /* RESET & BASE STYLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f7f6;
+        }
+
+        /* NAVBAR */
+        .nav {
+            text-align: center;
+            background-color: #0a3d62;
+            color: aliceblue;
+            padding: 20px;
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        /* MAIN CONTAINER */
+        .container {
+            width: 100%;
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* LEFT MENU */
+        .left {
+            background-color: #2E8B57;
+            width: 20%;
+            min-height: 60vh;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .left p {
+            margin-bottom: 20px;
+            transition: transform 0.2s;
+        }
+
+        .left p:hover {
+            transform: translateX(5px);
+        }
+
+        .left a {
+            color: aliceblue;
+            text-decoration: none;
+            font-weight: bold;
+            display: block;
+        }
+
+        /* RIGHT CONTENT */
+        .right {
+            background-color: white;
+            width: 80%;
+            padding: 30px;
+            text-align: center;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        /* SLIDESHOW */
+        .slideshow {
+            width: 100%;
+            height: 300px;
+            margin-bottom: 25px;
+            overflow: hidden;
+            border-radius: 12px;
+            background-color: #eee;
+        }
+
+        .slideshow img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        /* SELECT BOX AREA */
+        .select-section {
+            text-align: center;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .select-section h3 {
+            margin-bottom: 15px;
+            color: #0a3d62;
+        }
+
+        .select-box select {
+            width: 350px;
+            max-width: 95%;
+            padding: 15px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: 2px solid #2E8B57;
+            cursor: pointer;
+            outline: none;
+            background: white;
+        }
+
+        /* POPUP MODAL STYLES */
+        .modal-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7); /* Dark shadow overlay */
+            display: none;
+            z-index: 9000;
+        }
+
+        .context {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 450px;
+            max-width: 90%;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            z-index: 9001;
+            display: none;
+            text-align: center;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translate(-50%, -45%); }
+            to { opacity: 1; transform: translate(-50%, -50%); }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 28px;
+            color: #888;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .close-btn:hover { color: red; }
+
+        .popup-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .connect-btn {
+            margin-top: 20px;
+            padding: 12px 25px;
+            background-color: #2E8B57;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* FOOTER */
+        .footer {
+            background-color: #0a3d62;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 50px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .container { flex-direction: column; }
+            .left, .right { width: 100%; }
+            .slideshow { height: 200px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="nav">AGRI CONNECT: FARMER NETWORK</div>
+
+    <div class="container">
+        <div class="left">
+            <p><a href="#">📊 Dashboard</a></p>
+            <p><a href="index.html">🏠 Home</a></p>
+            <p><a href="#">🛒 Products</a></p>
+            <p><a href="#">👨‍🌾 Farmers</a></p>
+            <p><a href="#">📦 Orders</a></p>
+            <p><a href="#">📞 Contact</a></p>
+        </div>
+
+        <div class="right">
+            <div class="slideshow">
+                <img src="image/1.jpg" class="slide">
+                <img src="image/3.jpg" class="slide">
+                <img src="image/4.jpg" class="slide">
+            </div>
+
+            <h2>Connecting Farmers to Markets</h2>
+            <p style="margin-top: 10px; color: #555; line-height: 1.6;">
+                AGRI CONNECT helps farmers sell products easily and reach customers directly. Select your district below to find local farming partners.
+            </p>
+
+            <div class="select-section">
+                <h3>Find Partners by Location</h3>
+                <div class="select-box">
+                    <select id="districtSelect">
+                        <option value="" disabled selected>-- Choose District --</option>
+                        <optgroup label="Kigali City">
+                            <option>Gasabo</option>
+                            <option>Kicukiro</option>
+                            <option>Nyarugenge</option>
+                        </optgroup>
+                        <optgroup label="Northern Province">
+                            <option>Burera</option>
+                            <option>Gakenke</option>
+                            <option>Gicumbi</option>
+                            <option>Musanze</option>
+                            <option>Rulindo</option>
+                        </optgroup>
+                        <optgroup label="Southern Province">
+                            <option>Gisagara</option>
+                            <option>Huye</option>
+                            <option>Kamonyi</option>
+                            <option>Muhanga</option>
+                            <option>Nyamagabe</option>
+                            <option>Nyanza</option>
+                            <option>Nyaruguru</option>
+                            <option>Ruhango</option>
+                        </optgroup>
+                        <optgroup label="Eastern Province">
+                            <option>Bugesera</option>
+                            <option>Gatsibo</option>
+                            <option>Kayonza</option>
+                            <option>Kirehe</option>
+                            <option>Ngoma</option>
+                            <option>Nyagatare</option>
+                            <option>Rwamagana</option>
+                        </optgroup>
+                        <optgroup label="Western Province">
+                            <option>Karongi</option>
+                            <option>Ngororero</option>
+                            <option>Nyamasheke</option>
+                            <option>Rubavu</option>
+                            <option>Rutsiro</option>
+                            <option>Rusizi</option>
+                        </optgroup>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="backdrop" class="modal-backdrop" onclick="popupclose()"></div>
+    
+    <div class="context" id="contexw">
+        <span class="close-btn" onclick="popupclose()">&times;</span>
+        <span class="popup-icon">📍</span>
+        <h2 id="popupTitle">District Selected</h2>
+        <p id="selectedDistrictText" style="margin: 15px 0; color: #444; font-size: 18px;"></p>
+        <p style="font-size: 14px; color: #777;">Would you like to view the list of registered farmers in this area?</p>
+        <button class="connect-btn" onclick="popupclose()">View Local Farmers</button>
+    </div>
+
+    <div class="footer">
+        © 2026 AGRI CONNECT | Empowering Agriculture in Rwanda
+    </div>
+
+    <script>
+        // --- SLIDESHOW LOGIC ---
+        let slideIndex = 0;
+        const slides = document.querySelectorAll(".slide");
+
+        function showSlides() {
+            slides.forEach(s => s.style.display = "none");
+            slideIndex++;
+            if (slideIndex > slides.length) { slideIndex = 1; }
+            slides[slideIndex - 1].style.display = "block";
+            setTimeout(showSlides, 3000); // Change image every 3 seconds
+        }
+        showSlides();
+
+        // --- POPUP LOGIC ---
+        const districtSelect = document.getElementById('districtSelect');
+        const popup = document.getElementById('contexw');
+        const backdrop = document.getElementById('backdrop');
+        const districtText = document.getElementById('selectedDistrictText');
+
+        districtSelect.addEventListener('change', function() {
+            if (this.value !== "") {
+                // Set the text inside the popup
+                const districtName = this.options[this.selectedIndex].text;
+                districtText.innerHTML = "You are connecting with farmers in <strong>" + districtName + "</strong>";
+                
+                // Show the popup and the dark background
+                popup.style.display = "block";
+                backdrop.style.display = "block";
+            }
+        });
+
+        function popupclose() {
+            popup.style.display = "none";
+            backdrop.style.display = "none";
+            // Reset selection so user can re-select if they want
+            districtSelect.value = "";
+        }
+    </script>
+
+</body>
+</html>

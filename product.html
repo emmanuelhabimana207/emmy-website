@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Products - AGRI CONNECT</title>
+
+<style>
+body{font-family:Arial;margin:0;}
+
+header{
+    background:#0a3d62;
+    color:white;
+    padding:15px;
+    text-align:center;
+}
+
+.container{
+    padding:20px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.product{
+    border:1px solid #ddd;
+    border-radius:10px;
+    overflow:hidden;
+    background:#fff;
+}
+
+.product img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+
+.product div{
+    padding:10px;
+}
+
+.product h3{
+    margin:0;
+    color:#0a3d62;
+}
+
+.product p{
+    color:#555;
+}
+
+/* ================= FOOTER ================= */
+.footer{
+    background:#0a3d62;
+    color:white;
+    margin-top:40px;
+    padding:30px 20px;
+}
+
+.footer-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));
+    gap:20px;
+    max-width:1100px;
+    margin:auto;
+}
+
+.footer-box h3{
+    color:#fbc531;
+    margin-bottom:10px;
+}
+
+.footer-box p,
+.footer-box a{
+    color:#dcdde1;
+    font-size:14px;
+    text-decoration:none;
+    display:block;
+    margin-bottom:6px;
+}
+
+.footer-bottom{
+    text-align:center;
+    margin-top:20px;
+    font-size:13px;
+    border-top:1px solid rgba(255,255,255,0.2);
+    padding-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Our Products</h1>
+</header>
+
+<div class="container">
+
+<div class="product">
+    <img src="image/1.jpg">
+    <div>
+        <h3>Maize Seeds</h3>
+        <p>High quality hybrid maize seeds for better yield.</p>
+    </div>
+</div>
+
+<div class="product">
+    <img src="image/2.jpg">
+    <div>
+        <h3>Beans</h3>
+        <p>Organic beans grown with natural farming methods.</p>
+    </div>
+</div>
+
+<div class="product">
+    <img src="image/3.jpg">
+    <div>
+        <h3>Fertilizers</h3>
+        <p>Improves soil fertility and increases crop production.</p>
+    </div>
+</div>
+
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-box">
+            <h3>AGRI CONNECT</h3>
+            <p>Connecting farmers with modern agricultural solutions for better productivity.</p>
+        </div>
+
+        <div class="footer-box">
+            <h3>Quick Links</h3>
+            <a href="#">Home</a>
+            <a href="#">About Us</a>
+            <a href="#">Services</a>
+            <a href="#">Products</a>
+            <a href="#">Contact</a>
+        </div>
+
+        <div class="footer-box">
+            <h3>Contact</h3>
+            <p>Email: support@agriconnect.com</p>
+            <p>Phone: +250 788 123 456</p>
+            <p>Kigali, Rwanda</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 AGRI CONNECT. All Rights Reserved.
+    </div>
+
+</footer>
+
+</body>
+</html>
